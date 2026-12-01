@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>TikTok login callback – dogbap</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem}
+h2{font-size:1rem;margin:2rem 0 .25rem}
+pre{font:1.5rem/1.4 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;border:1px solid;border-radius:.5rem;padding:1rem;margin:0 0 .5rem}
+button{font:inherit;padding:.5rem 1.5rem}
+</style>
+</head>
+<body>
+<h1>dogbap – TikTok login</h1>
+<p id="msg"></p>
+<div id="out"></div>
+<p><small>This page runs only in your browser. It sends nothing to any server and loads no external scripts.</small></p>
+<script>
+const p = new URLSearchParams(location.search);
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+for (const k of ['code', 'state', 'error', 'error_description']) {
+  const v = p.get(k);
+  if (!v) continue;
+  const pre = el('pre', v), btn = el('button', 'Copy ' + k);
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(v); btn.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(pre); btn.textContent = 'Selected: press Ctrl/Cmd+C'; }
+  };
+  document.getElementById('out').append(el('h2', k), pre, btn);
+}
+document.getElementById('msg').textContent =
+  p.get('code') ? 'Authorization received. Copy the values below into the dogbap tool.'
+  : p.get('error') ? 'TikTok returned an error.'
+  : 'No authorization code in this URL. This page is only the redirect target for TikTok Login.';
+</script>
+</body>
+</html>
